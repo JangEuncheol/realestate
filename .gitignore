@@ -2,6 +2,10 @@
 .idea/
 *.iml
 
+# Personal
+scratchpad.*
+*.swp
+
 # Terraform
 .terraform/
 *.tfstate
@@ -9,3 +13,9 @@
 *.tfvars
 *.tfvars.json
 *.tfplan
+
+# Docker
+.env
+
+# Airflow
+**/airflow/logs
