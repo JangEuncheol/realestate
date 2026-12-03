@@ -1,0 +1,24 @@
+locals {
+  pipeline_ssm_params = {
+    # String
+    AIRFLOW_IMAGE_NAME = {type = "String", value = "apache/airflow:3.4.0"}
+    AIRFLOW_CORE_EXECUTOR = {type = "String", value = "LocalExecutor"}
+    AIRFLOW_PROJ_DIR = {type = "String", value = "./airflow"}
+    AIRFLOW_UID = {type = "String", value = "1000"}
+    POSTGRES_USER = {type = "String", value = "airflow"}
+    _AIRFLOW_WWW_USER_USERNAME = {type = "String", value = "airflow"}
+
+    # SecureString
+    FERNET_KEY = {type = "SecureString", value = var.ssm_fernet_key}
+    POSTGRES_PASSWORD = {type = "SecureString", value = var.ssm_postgres_password}
+    _AIRFLOW_WWW_USER_PASSWORD = {type = "SecureString", value = var.ssm_airflow_www_password}
+  }
+}
+
+resource "aws_ssm_parameter" "pipeline" {
+  for_each = local.pipeline_ssm_params
+
+  name = "/${var.project_name}/pipeline/${each.key}"
+  type = each.value.type
+  value = each.value.value
+}
