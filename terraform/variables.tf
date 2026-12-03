@@ -21,3 +21,23 @@ variable "pipeline_instance_type" {
 variable "observability_instance_type" {
   default = "t3.small"
 }
+
+variable "deploy_branch" {
+  default = "main"
+}
+
+variable "deploy_repo" {
+  default = "https://github.com/JangEuncheol/realestate.git"
+}
+
+variable "ssm_fernet_key" {
+  sensitive = true
+}
+
+variable "ssm_postgres_password" {
+  sensitive = true
+}
+
+variable "ssm_airflow_www_password" {
+  sensitive = true
+}
