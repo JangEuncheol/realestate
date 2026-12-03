@@ -12,6 +12,7 @@ locals {
     FERNET_KEY = {type = "SecureString", value = var.ssm_fernet_key}
     POSTGRES_PASSWORD = {type = "SecureString", value = var.ssm_postgres_password}
     _AIRFLOW_WWW_USER_PASSWORD = {type = "SecureString", value = var.ssm_airflow_www_password}
+    PUBLIC_DATA_API_KEY = {type = "SecureString", value = var.ssm_public_data_api_key}
   }
 }
 

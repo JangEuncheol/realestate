@@ -41,3 +41,7 @@ variable "ssm_postgres_password" {
 variable "ssm_airflow_www_password" {
   sensitive = true
 }
+
+variable "ssm_public_data_api_key" {
+  sensitive = true
+}

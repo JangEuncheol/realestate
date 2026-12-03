@@ -1,6 +1,10 @@
 x-airflow-common:
   &airflow-common
-  image: ${AIRFLOW_IMAGE_NAME:?AIRFLOW_IMAGE_NAME is required. Set it in .env}
+  build:
+    context: .
+    dockerfile: Dockerfile
+    args:
+      AIRFLOW_IMAGE_NAME: ${AIRFLOW_IMAGE_NAME:?AIRFLOW_IMAGE_NAME is required. Set it in .env}
   environment:
     &airflow-common-env
     AIRFLOW__CORE__EXECUTOR: ${AIRFLOW_CORE_EXECUTOR:?AIRFLOW_CORE_EXECUTOR is required. Set it in .env}

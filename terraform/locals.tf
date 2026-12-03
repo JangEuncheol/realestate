@@ -25,7 +25,7 @@ chmod 600 /opt/realestate-dataflow/docker/pipeline/.env
 
 # Airflow 실행
 cd /opt/realestate-dataflow/docker/pipeline
-docker compose up -d
+docker compose up -d --build
 
 END_OF_FILE
 }
