@@ -19,3 +19,16 @@ scratchpad.*
 
 # Airflow
 **/airflow/logs
+**/airflow/config/
+
+# macOS
+.DS_Store
+
+# Drawio
+*.bkp
+.$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
