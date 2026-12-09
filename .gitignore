@@ -5,6 +5,7 @@
 # Personal
 scratchpad.*
 *.swp
+*.env
 
 # Terraform
 .terraform/

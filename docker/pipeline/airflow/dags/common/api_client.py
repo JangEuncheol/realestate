@@ -15,12 +15,11 @@ class Connector:
     def fetch_response(self) -> requests.Response:
         return requests.get(self._base_url, params=self._param.__dict__)
 
-    def parsing_response(self, resp: requests.Response):
-        df = pandas.read_xml(io.StringIO(resp.text), xpath=".//item")
-        print(df.head())
+
+
 
 if __name__ == '__main__':
-    load_dotenv("/Users/howoocast/main/workspace/realestate-dataflow/.env")
+    load_dotenv("../../app.env")
     _base_url = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade"
     _service_key = os.getenv("API_SERVICE_KEY")
 
