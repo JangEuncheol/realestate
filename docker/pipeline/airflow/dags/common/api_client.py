@@ -1,7 +1,9 @@
 from model.request_param import RequestParam
+import io
 import os
 
 from dotenv import load_dotenv
+import pandas
 import requests
 
 
@@ -10,8 +12,12 @@ class Connector:
         self._base_url = base_url
         self._param = param
 
-    def fetch_response(self) -> str:
+    def fetch_response(self) -> requests.Response:
         return requests.get(self._base_url, params=self._param.__dict__)
+
+    def parsing_response(self, resp: requests.Response):
+        df = pandas.read_xml(io.StringIO(resp.text), xpath=".//item")
+        print(df.head())
 
 if __name__ == '__main__':
     load_dotenv("/Users/howoocast/main/workspace/realestate-dataflow/.env")
@@ -26,4 +32,5 @@ if __name__ == '__main__':
         numOfRows="10"
     )
 
-    Connector(_base_url, _param).fetch_response()
+    connector = Connector(_base_url, _param)
+    connector.parsing_response(connector.fetch_response())
