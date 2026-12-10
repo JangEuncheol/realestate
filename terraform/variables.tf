@@ -10,6 +10,10 @@ variable "s3_bucket_name" {
   default = "realestate-dataflow-raw"
 }
 
+variable "apt_transaction_price_dir" {
+  default = "apt_transaction_price" 
+}
+
 variable "allowed_ssh_cidr" {
   default = "183.102.124.166/32"
 }
@@ -45,3 +49,4 @@ variable "ssm_airflow_www_password" {
 variable "ssm_public_data_api_key" {
   sensitive = true
 }
+
