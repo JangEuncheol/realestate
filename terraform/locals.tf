@@ -23,9 +23,19 @@ aws ssm get-parameters-by-path \
     > /opt/realestate-dataflow/docker/pipeline/.env
 chmod 600 /opt/realestate-dataflow/docker/pipeline/.env
 
+aws ssm get-parameters-by-path \
+    --region ${var.aws_region} \
+    --path "/${var.project_name}/pipeline/dags/" \
+    --with-decryption \
+    --query 'Parameters[*].{Name:Name,Value:Value}' \
+    --output json \
+    | jq -r '.[] | "\(.Name | split("/") | last)=\(.Value)"' \
+    > /opt/realestate-dataflow/docker/pipeline/app.env
+chmod 600 /opt/realestate-dataflow/docker/pipeline/app.env
+
 # Airflow 실행
 cd /opt/realestate-dataflow/docker/pipeline
-docker compose up -d
+docker compose up -d --build
 
 END_OF_FILE
 }
